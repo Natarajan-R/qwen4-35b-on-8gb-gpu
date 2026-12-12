@@ -257,6 +257,36 @@ python compare_repeat.py 5 qwen4
 
 ---
 
+## Where Qwen4-35B-A3B stands on public benchmarks
+
+Checked on 13 December 2026. The model was released in December 2026; third-party results are still
+coming in, so treat them as early.
+
+**From the official model card** ([huggingface.co/Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)):
+
+- 35B parameters with 3B active per token: 8 routed experts plus 1 shared, out of 256. On top of that,
+  a 20B n-gram embedding table and a 2B multi-token-prediction (MTP) layer, 57B in all. The MTP layer
+  is the `blk.40.nextn` tensors that `llama-server` reports as unused.
+- GPQA Diamond (graduate-level science questions): 86.9, as reported by Qwen.
+
+**From third-party evaluations:**
+
+- **Artificial Analysis Intelligence Index:** about 25 at its highest reasoning setting. Claude Haiku 5.5
+  scores about 35, so on this composite index Qwen4 trails the fast commercial tier
+  ([llm-stats comparison](https://llm-stats.com/models/compare/claude-haiku-5-5-vs-qwen4-35b-a3b)).
+- **Agent decisions:** in Hindsight's agent-decision test it passed 86.8% of cases against 87.9% for
+  Haiku 5.5, roughly level at a lower price ([Hindsight](https://hindsight.ai/oss/blog/2026/12/08/qwen4-35b-a3b-in-hindsight)).
+- **Coding:** community reports find it stronger at tool use and agent loops than at agentic coding
+  ([Hugging Face discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/141)).
+
+**What this suggests:** use a local model like this for frequent, short, privacy-sensitive work such as log
+parsing, JSON extraction and first-pass incident triage. Send long, multi-step work, such as large
+refactors, long autonomous runs and very long documents, to a frontier cloud model. Local runs have no
+per-token bill, and the requests stay on your machine. That split is a judgment from the results above,
+not something this repository measured.
+
+---
+
 ## Files
 
 | File | Contents |
