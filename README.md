@@ -205,6 +205,58 @@ or allow room in length limits. See [console_outputs.txt](console_outputs.txt).
 
 ---
 
+## Why bother? A 7B model against Qwen4-35B-A3B on the same incident
+
+A 7B model is much easier to run, so does the bigger model earn the effort? [compare_repeat.py](compare_repeat.py)
+gives both models the same synthetic incident: four signals, one real cause (a batch job locking a
+table and exhausting the database pool) and one red herring (a small Redis cache dip 20 minutes
+earlier). Each model answers 5 times in each of three versions:
+
+- **original:** the prompt in [compare_7b_vs_qwen4.py](compare_7b_vs_qwen4.py), which has hints ("unindexed", "remained normal").
+- **neutral:** the hints removed; the model must infer them from the numbers and the timeline.
+- **shuffled:** neutral, but listed out of time order, with the cache signal last.
+
+A run is correct when it names the batch job as the cause **and** the cache dip as the red herring.
+Each model had the GPU to itself (`llm-stop` before the 7B runs; the 7B unloaded from Ollama before
+`llm-qwen4`), temperature 0.2.
+
+| Version | Qwen2.5-7B (Ollama, Q4_K_M, fully in VRAM) | Qwen4-35B-A3B (llama.cpp) |
+|---|---|---|
+| original | 0 / 5 | 5 / 5 |
+| neutral | 0 / 5 | 5 / 5 |
+| shuffled | 4 / 5 | 5 / 5 |
+| Time per answer | about 3.5 s | about 13 s |
+
+What the runs show:
+
+- **The 7B followed the order the signals were listed in.** With the cache signal first, it blamed
+  the cache every time, and explained that the batch job "was evicting cache entries", although the
+  cache dip happened 20 minutes before the job started. With the cache signal last, it was right 4 times out of 5.
+- **Qwen4 followed the timestamps.** It was right in all 15 runs, whatever the order, and its
+  reasoning walked the chain: batch job at 14:00, lock waits at 14:02, pool exhausted, 504s at 14:03,
+  with the cache dip ruled out as a 5% latency change against baseline.
+- **The 7B is about 4 times faster.** For a quick summary that matters; for a decision that has to
+  be right, it doesn't.
+- **Qwen4's first fix is a command that kills the batch process and terminates database sessions.**
+  It is the right target, and still something a person should approve before it runs.
+
+Limits: one synthetic incident, one 7B model, 15 runs each. This shows a difference on this kind of task;
+it is not a general benchmark. Raw answers: `compare_repeat_results_7b.jsonl`,
+`compare_repeat_results_qwen4.jsonl`; console output: `compare_repeat_output_7b.txt`,
+`compare_repeat_output_qwen4.txt`.
+
+To repeat it (the two models don't fit in 8 GB together, so run one at a time):
+
+```bash
+llm-stop                                   # free the GPU for the 7B
+python compare_repeat.py 5 7b
+curl -s localhost:11434/api/generate -d '{"model":"qwen2.5:7b","keep_alive":0}'   # unload the 7B
+llm-qwen4                                  # in another terminal; wait for "listening"
+python compare_repeat.py 5 qwen4
+```
+
+---
+
 ## Files
 
 | File | Contents |
@@ -216,6 +268,9 @@ or allow room in length limits. See [console_outputs.txt](console_outputs.txt).
 | [moe-cache-tune_script_run_output.txt](moe-cache-tune_script_run_output.txt) | Full tuner output |
 | [console_outputs.txt](console_outputs.txt) | Server log, both test outputs, `nvidia-smi`, model files, `llama.cpp` version |
 | [measured_run_2026-12-13.txt](measured_run_2026-12-13.txt) | API throughput and memory measurements |
+| [compare_7b_vs_qwen4.py](compare_7b_vs_qwen4.py) | One-shot 7B vs Qwen4 triage comparison |
+| [compare_repeat.py](compare_repeat.py) | Repeated, scored comparison (three prompt versions) |
+| `compare_repeat_*` | Results and console output of the scored comparison |
 
 ---
 

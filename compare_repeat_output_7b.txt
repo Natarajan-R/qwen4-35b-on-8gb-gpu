@@ -1,0 +1,20 @@
+Qwen2.5-7B (Ollama)          original run 1: redis_cache_eviction         herring_ok=False   3.5s
+Qwen2.5-7B (Ollama)          original run 2: redis_cache_eviction         herring_ok=False   3.2s
+Qwen2.5-7B (Ollama)          original run 3: redis_cache_eviction         herring_ok=False   3.6s
+Qwen2.5-7B (Ollama)          original run 4: redis_cache_eviction         herring_ok=False   3.2s
+Qwen2.5-7B (Ollama)          original run 5: redis_cache_eviction         herring_ok=False   3.6s
+Qwen2.5-7B (Ollama)          neutral  run 1: redis_cache_eviction         herring_ok=False   4.7s
+Qwen2.5-7B (Ollama)          neutral  run 2: redis_cache_eviction         herring_ok=False   4.3s
+Qwen2.5-7B (Ollama)          neutral  run 3: redis_cache_eviction         herring_ok=False   3.3s
+Qwen2.5-7B (Ollama)          neutral  run 4: redis_cache_eviction         herring_ok=False   4.2s
+Qwen2.5-7B (Ollama)          neutral  run 5: redis_cache_eviction         herring_ok=False   3.4s
+Qwen2.5-7B (Ollama)          shuffled run 1: redis_cache_eviction         herring_ok=False   3.3s
+Qwen2.5-7B (Ollama)          shuffled run 2: standing_instruction_batch   herring_ok=True    4.3s
+Qwen2.5-7B (Ollama)          shuffled run 3: standing_instruction_batch   herring_ok=True    3.9s
+Qwen2.5-7B (Ollama)          shuffled run 4: standing_instruction_batch   herring_ok=True    3.4s
+Qwen2.5-7B (Ollama)          shuffled run 5: standing_instruction_batch   herring_ok=True    3.7s
+
+=== Correct (root cause AND red herring) ===
+Qwen2.5-7B (Ollama)          original 0/5
+Qwen2.5-7B (Ollama)          neutral  0/5
+Qwen2.5-7B (Ollama)          shuffled 4/5
