@@ -225,7 +225,7 @@ Each model had the GPU to itself (`llm-stop` before the 7B runs; the 7B unloaded
 | original | 0 / 5 | 5 / 5 |
 | neutral | 0 / 5 | 5 / 5 |
 | shuffled | 4 / 5 | 5 / 5 |
-| Time per answer | about 3.5 s | about 13 s |
+| Time per answer | about 3.7 s | about 13 s |
 
 What the runs show:
 
@@ -235,7 +235,7 @@ What the runs show:
 - **Qwen4 followed the timestamps.** It was right in all 15 runs, whatever the order, and its
   reasoning walked the chain: batch job at 14:00, lock waits at 14:02, pool exhausted, 504s at 14:03,
   with the cache dip ruled out as a 5% latency change against baseline.
-- **The 7B is about 4 times faster.** For a quick summary that matters; for a decision that has to
+- **The 7B is about 3.5 times faster.** For a quick summary that matters; for a decision that has to
   be right, it doesn't.
 - **Qwen4's first fix is a command that kills the batch process and terminates database sessions.**
   It is the right target, and still something a person should approve before it runs.
