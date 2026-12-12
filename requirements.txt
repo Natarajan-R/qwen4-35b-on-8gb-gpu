@@ -1,0 +1,4 @@
+openai>=3.68.0
+pydantic>=2.14.4
+huggingface_hub[cli]
+

@@ -1,0 +1,27 @@
+#=====================================
+#moe-cache-tune.py  - script run output 
+#=====================================
+
+natarajan@natarajan-ai-ml-02:~/llama.cpp$ python ./scripts/moe-cache-tune.py   --out tune-qwen4   ./build/bin/llama-server   -m ~/models/qwen4-35b/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf   -cmoe   -ngl 99   --fit off   --lazy-mode on   -c 8192   -t $(nproc --ignore=2)
+Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf: 16640 MiB of experts, CUDA0 7234 MiB free, cache up to 4019 MiB
+
+  cache MiB  share   t/s  hits
+       1664      0  28.8   80%
+       1664    0.5  20.4   74%
+       1664   0.95  24.5   65%
+       3968      0  37.2   90%
+       3968    0.5  28.8   91%
+       3968   0.95  30.5   86%
+
+machine: uploads 6.3 GiB/s, CPU 15.6 GiB/s, CPU part 8.14 ms, overlap 114.5 ms/GiB, rest 18.91 ms per token, fit within 0.5%
+
+predicted t/s, warm cache:
+  cache MiB     0   0.5   0.8   0.9  0.95  0.98
+        832  19.0  15.7  19.5  21.2  22.1  22.5
+       1664  25.9  20.3  23.6  25.0  25.6  26.0
+       3328  36.5  27.0  29.3  30.2  30.6  30.8
+       3968  39.5  28.9  30.8  31.6  31.9  32.1
+
+recommended: --moe-cache-mib 3968 --moe-cache-cpu-share 0 (39.5 t/s)
+natarajan@natarajan-ai-ml-02:~/llama.cpp$ 
+

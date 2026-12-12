@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.gguf
+tune-qwen4/
+# LinkedIn drafts stay local
+linkedin/
+linkedIn_post.txt
+why_qwent4.md

@@ -1,0 +1,181 @@
+#=====================================
+#llm-qwen4 run console output. 
+#====================================
+
+
+natarajan@natarajan-ai-ml-02:~$ llm-qwen4
+Starting Qwen4-35B-A3B (UD-IQ4_XS) on http://127.0.0.1:9090 ...
+0.00.163.260 I srv  llama_server: initializing ...
+0.00.163.282 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.166.705 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.169.949 I srv    load_model: loading model '/home/natarajan/models/qwen4-35b/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf'
+0.00.583.283 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.00.606.943 W model has unused tensor blk.40.hc_attn_norm.weight (size = 32768 bytes) -- ignoring
+0.00.606.949 W model has unused tensor blk.40.hc_attn_up.weight (size = 1441792 bytes) -- ignoring
+0.00.606.973 W model has unused tensor blk.40.hc_attn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.00.607.040 W model has unused tensor blk.40.hc_ffn_norm.weight (size = 32768 bytes) -- ignoring
+0.00.607.044 W model has unused tensor blk.40.hc_ffn_up.weight (size = 1441792 bytes) -- ignoring
+0.00.607.067 W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.00.607.164 W model has unused tensor blk.40.attn_q.weight (size = 11534336 bytes) -- ignoring
+0.00.607.188 W model has unused tensor blk.40.attn_k.weight (size = 720896 bytes) -- ignoring
+0.00.607.212 W model has unused tensor blk.40.attn_v.weight (size = 720896 bytes) -- ignoring
+0.00.607.244 W model has unused tensor blk.40.attn_output.weight (size = 5767168 bytes) -- ignoring
+0.00.607.268 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.607.273 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.607.277 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.00.607.301 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.00.607.325 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.00.607.329 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.00.607.333 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.607.357 W model has unused tensor blk.40.ffn_down_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.607.402 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.607.426 W model has unused tensor blk.40.ffn_up_exps.weight (size = 184549376 bytes) -- ignoring
+0.00.607.451 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.607.474 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.607.499 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.607.523 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 720896 bytes) -- ignoring
+0.00.607.547 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 5767168 bytes) -- ignoring
+0.00.607.571 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.607.576 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.00.607.581 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.00.607.585 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1441792 bytes) -- ignoring
+0.00.607.609 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1441792 bytes) -- ignoring
+0.13.207.130 I cmn          init: llama threadpool init, n_threads = 18
+0.14.352.154 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.14.365.331 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.14.365.581 I srv  server_run_i: model loaded
+0.14.379.915 I srv  server_on_li: listening on http://127.0.0.1:9090
+
+#==================================
+#test_model.py run console output
+#====================================
+
+(.venv) natarajan@natarajan-ai-ml-02:~/projects/InstallQwen4$ python test_model.py
+Here are three key SRE incident triage checks:
+
+**1. Scope and Severity Assessment**
+Determine the blast radius of the incident — which services, users, or regions are affected. This informs prioritization (e.g., a full outage vs. degraded performance for a subset of traffic) and helps decide whether to escalate immediately or begin investigation in parallel.
+
+**2. Recent Changes Check**
+Review recent deployments, configuration changes, infrastructure modifications, or feature flags that landed before the incident started. A large portion of incidents correlate with a recent change, so this check often accelerates root-cause identification and may point directly to a rollback as a mitigation path.
+
+**3. Alert Signal Validation**
+Examine which alerts fired, their duration, and whether they correlate or stem from a single upstream cause. This distinguishes cascading failures from multiple independent issues, prevents responders from chasing noise, and clarifies whether automated mitigations (e.g., circuit breakers, autoscaling) have already engaged.
+
+Together these checks establish *what* is broken, *why it likely started*, and *how bad it currently is* — enough context to assign owners, declare severity, and begin remediation.
+(.venv) natarajan@natarajan-ai-ml-02:~/projects/InstallQwen4$ 
+
+
+
+#======================================
+#test_structured.py run console output
+#======================================
+
+(.venv) natarajan@natarajan-ai-ml-02:~/projects/InstallQwen4$ python test_structured.py 
+=== VALIDATED PYDANTIC OBJECT ===
+{
+  "incident_id": "INC-2026-884",
+  "severity": "P1",
+  "probable_root_cause": "Batch standing-instruction job initiated at 14:00 is acquiring excessive row-level locks on the m_loan_repayment_schedule table, exhausting the PostgreSQL connection pool (98/100 active) and causing\u9501\u4e89",
+  "confidence_score": 92,
+  "recommended_actions": [
+    {
+      "step": 1,
+      "check_name": "Identify blocking queries holding locks on m_loan_repayment_schedule",
+      "target_subsystem": "database",
+      "is_automated": true
+    },
+    {
+      "step": 2,
+      "check_name": "Throttle or pause the standing-instruction batch job to release held locks",
+      "target_subsystem": "application",
+      "is_automated": false
+    },
+    {
+      "step": 3,
+      "check_name": "Kill long-running transactions blocking repayment schedule rows via pg_terminate",
+      "target_subsystem": "database",
+      "is_automated": true
+    },
+    {
+      "step": 4,
+      "check_name": "Increase PostgreSQL connection pool ceiling or enable PgBouncer connection reuse",
+      "target_subsystem": "infrastructure",
+      "is_automated": false
+    }
+  ]
+}
+(.venv) natarajan@natarajan-ai-ml-02:~/projects/InstallQwen4$ 
+
+
+#======================================
+#llama.cpp version 
+#======================================
+
+
+
+natarajan@natarajan-ai-ml-02:~/llama.cpp$ ~/llama.cpp/build/bin/llama-server --version
+version: 1.1.1-dev (build 13209, commit a48159cd9)
+built with GNU 13.3.0 for Linux x86_64
+natarajan@natarajan-ai-ml-02:~/llama.cpp$ 
+
+
+
+#======================================
+#nvidia-smi
+#======================================
+
+
+natarajan@natarajan-ai-ml-02:~/llama.cpp$ nvidia-smi
+Sun Dec 13 00:34:36 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...    Off |   00000000:01:00.0  On |                  N/A |
+| N/A   42C    P8              3W /   55W |    6875MiB /   8188MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4450      G   /usr/lib/xorg/Xorg                      153MiB |
+|    0   N/A  N/A            4720      G   /usr/bin/gnome-shell                     62MiB |
+|    0   N/A  N/A            5720      G   ...rack-uuid=3190708988185955192         50MiB |
+|    0   N/A  N/A            8941      C   ...ma.cpp/build/bin/llama-server       6564MiB |
++-----------------------------------------------------------------------------------------+
+natarajan@natarajan-ai-ml-02:~/llama.cpp$ 
+
+
+
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Download the split Qwen4-35B-A3B GGUF files
+mkdir -p ~/models/qwen4-35b
+
+hf download unsloth/Qwen4-35B-A3B-GGUF \
+  --include "*UD-IQ4_XS*.gguf" \
+  --local-dir ~/models/qwen4-35b
+  
+
+
+natarajan@natarajan-ai-ml-02:~/models/qwen4-35b/UD-IQ4_XS$ pwd
+/home/natarajan/models/qwen4-35b/UD-IQ4_XS
+natarajan@natarajan-ai-ml-02:~/models/qwen4-35b/UD-IQ4_XS$ ls -halt
+total 30G
+drwxrwxr-x 2 natarajan natarajan 4.0K Dec 12 12:41 .
+-rw-rw-r-- 1 natarajan natarajan  20G Dec 12 12:41 Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+-rw-rw-r-- 1 natarajan natarajan  11G Dec 12 12:32 Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf
+drwxrwxr-x 4 natarajan natarajan 4.0K Dec 12 12:20 ..
+natarajan@natarajan-ai-ml-02:~/models/qwen4-35b/UD-IQ4_XS$ 
+
+
+
