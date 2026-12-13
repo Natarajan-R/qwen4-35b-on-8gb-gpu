@@ -3,11 +3,4 @@ __pycache__/
 *.pyc
 *.gguf
 tune-qwen4/
-# LinkedIn drafts stay local
-linkedin/
-linkedIn_post.txt
-why_qwent4.md
-.llm-qwen4-server.log
-# Private planning, never publish
-Public SRE and AIOps expert track (Dec to Jan).md
-Untitled Document 1
+*.log
