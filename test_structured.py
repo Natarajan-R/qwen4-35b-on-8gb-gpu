@@ -22,9 +22,9 @@ class IncidentTriageReport(BaseModel):
 
 
 sample_alert = """
-Alert: Apache Fineract repayment API latency jumped from 120ms to 4,800ms at 14:05 IST.
-PostgreSQL connection pool is at 98/100 active connections with lock waits on m_loan_repayment_schedule.
-A batch standing-instruction job started at 14:00 IST.
+Alert: Checkout API latency jumped from 120ms to 4,800ms at 14:05 IST.
+PostgreSQL connection pool is at 98/100 active connections with lock waits on order_items.
+A batch order-reconciliation job started at 14:00 IST.
 """
 
 resp = client.chat.completions.create(

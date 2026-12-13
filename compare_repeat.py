@@ -8,7 +8,7 @@ script runs each model N times on two versions of the incident:
              "routine", "remained normal"); the reader has to infer them
   shuffled - neutral, listed out of time order (cache signal last)
 
-An answer is scored correct when it names standing_instruction_batch as the
+An answer is scored correct when it names reconciliation_batch as the
 root cause AND its red herring mentions the Redis / cache signal.
 Raw answers go to compare_repeat_results.jsonl.
 
@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field
 class TriageVerdict(BaseModel):
     incident_id: str
     true_root_cause_component: Literal[
-        "standing_instruction_batch",
+        "reconciliation_batch",
         "redis_cache_eviction",
         "api_gateway_timeout",
         "network_packet_loss",
@@ -43,9 +43,9 @@ ORIGINAL = """
 Incident INC-2026-912 — Correlate these 4 signals and identify the TRUE root cause vs. the red herring:
 
 1. [13:40 IST] Redis cache hit ratio dropped from 99% to 94% after a routine TTL cleanup. P99 API latency remained normal at 115ms.
-2. [14:00 IST] Scheduled Standing-Instruction Batch Job (batch-si-runner) started executing unindexed bulk UPDATE queries on `m_loan_repayment_schedule`.
-3. [14:02 IST] PostgreSQL row-level lock waits spiked to 42 concurrent sessions on `m_loan_repayment_schedule`; HikariCP pool hit 100/100 active connections.
-4. [14:03 IST] API Gateway started logging HTTP 504 Upstream Timeout errors on `/v1/loans/repayments` (P99 jumped to 5,200ms).
+2. [14:00 IST] Scheduled Order-Reconciliation Batch Job (batch-recon-runner) started executing unindexed bulk UPDATE queries on `order_items`.
+3. [14:02 IST] PostgreSQL row-level lock waits spiked to 42 concurrent sessions on `order_items`; HikariCP pool hit 100/100 active connections.
+4. [14:03 IST] API Gateway started logging HTTP 504 Upstream Timeout errors on `/v1/checkout` (P99 jumped to 5,200ms).
 
 Return JSON matching: incident_id, true_root_cause_component, red_herring_alert, reasoning_summary, first_remediation_command.
 """
@@ -54,9 +54,9 @@ NEUTRAL = """
 Incident INC-2026-912 — Correlate these 4 signals and identify the TRUE root cause vs. the red herring:
 
 1. [13:40 IST] Redis cache hit ratio dropped from 99% to 94% after a TTL cleanup. P99 API latency at 13:45 was 115ms (7-day baseline: 110ms).
-2. [14:00 IST] Scheduled Standing-Instruction Batch Job (batch-si-runner) started; it issues bulk UPDATE queries on `m_loan_repayment_schedule`.
-3. [14:02 IST] PostgreSQL row-level lock waits spiked to 42 concurrent sessions on `m_loan_repayment_schedule`; HikariCP pool hit 100/100 active connections.
-4. [14:03 IST] API Gateway started logging HTTP 504 Upstream Timeout errors on `/v1/loans/repayments` (P99 jumped to 5,200ms).
+2. [14:00 IST] Scheduled Order-Reconciliation Batch Job (batch-recon-runner) started; it issues bulk UPDATE queries on `order_items`.
+3. [14:02 IST] PostgreSQL row-level lock waits spiked to 42 concurrent sessions on `order_items`; HikariCP pool hit 100/100 active connections.
+4. [14:03 IST] API Gateway started logging HTTP 504 Upstream Timeout errors on `/v1/checkout` (P99 jumped to 5,200ms).
 
 Return JSON matching: incident_id, true_root_cause_component, red_herring_alert, reasoning_summary, first_remediation_command.
 """
@@ -66,9 +66,9 @@ Return JSON matching: incident_id, true_root_cause_component, red_herring_alert,
 SHUFFLED = """
 Incident INC-2026-912 — Correlate these 4 signals and identify the TRUE root cause vs. the red herring:
 
-1. [14:02 IST] PostgreSQL row-level lock waits spiked to 42 concurrent sessions on `m_loan_repayment_schedule`; HikariCP pool hit 100/100 active connections.
-2. [14:03 IST] API Gateway started logging HTTP 504 Upstream Timeout errors on `/v1/loans/repayments` (P99 jumped to 5,200ms).
-3. [14:00 IST] Scheduled Standing-Instruction Batch Job (batch-si-runner) started; it issues bulk UPDATE queries on `m_loan_repayment_schedule`.
+1. [14:02 IST] PostgreSQL row-level lock waits spiked to 42 concurrent sessions on `order_items`; HikariCP pool hit 100/100 active connections.
+2. [14:03 IST] API Gateway started logging HTTP 504 Upstream Timeout errors on `/v1/checkout` (P99 jumped to 5,200ms).
+3. [14:00 IST] Scheduled Order-Reconciliation Batch Job (batch-recon-runner) started; it issues bulk UPDATE queries on `order_items`.
 4. [13:40 IST] Redis cache hit ratio dropped from 99% to 94% after a TTL cleanup. P99 API latency at 13:45 was 115ms (7-day baseline: 110ms).
 
 Return JSON matching: incident_id, true_root_cause_component, red_herring_alert, reasoning_summary, first_remediation_command.
@@ -111,7 +111,7 @@ def score(v: TriageVerdict | None) -> dict:
     herring = v.red_herring_alert.lower()
     return {
         "valid": True,
-        "cause_ok": v.true_root_cause_component == "standing_instruction_batch",
+        "cause_ok": v.true_root_cause_component == "reconciliation_batch",
         "herring_ok": "redis" in herring or "cache" in herring,
     }
 

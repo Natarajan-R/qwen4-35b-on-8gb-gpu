@@ -76,32 +76,32 @@ Together these checks establish *what* is broken, *why it likely started*, and *
 {
   "incident_id": "INC-2026-884",
   "severity": "P1",
-  "probable_root_cause": "Batch standing-instruction job initiated at 14:00 is acquiring excessive row-level locks on the m_loan_repayment_schedule table, exhausting the PostgreSQL connection pool (98/100 active) and causing\u9501\u4e89",
+  "probable_root_cause": "The batch order-reconciliation job initiated at 14:00 IST is acquiring extensive row-level locks on the `order_items` table, causing lock contention that saturates the PostgreSQL connection pool (98/1",
   "confidence_score": 92,
   "recommended_actions": [
     {
       "step": 1,
-      "check_name": "Identify blocking queries holding locks on m_loan_repayment_schedule",
-      "target_subsystem": "database",
+      "check_name": "Identify and throttle the batch reconciliation job process",
+      "target_subsystem": "application",
       "is_automated": true
     },
     {
       "step": 2,
-      "check_name": "Throttle or pause the standing-instruction batch job to release held locks",
-      "target_subsystem": "application",
-      "is_automated": false
-    },
-    {
-      "step": 3,
-      "check_name": "Kill long-running transactions blocking repayment schedule rows via pg_terminate",
+      "check_name": "Query pg_stat_activity and pg_locks to confirm blocking PIDs holding locks on `*",
       "target_subsystem": "database",
       "is_automated": true
     },
     {
-      "step": 4,
-      "check_name": "Increase PostgreSQL connection pool ceiling or enable PgBouncer connection reuse",
-      "target_subsystem": "infrastructure",
+      "step": 3,
+      "check_name": "Terminate long-running reconciliation transactions via `pg_terminate_backend()`",
+      "target_subsystem": "database",
       "is_automated": false
+    },
+    {
+      "step": 4,
+      "check_name": "Verify connection pool utilization drops below 80% post-throttle",
+      "target_subsystem": "infrastructure",
+      "is_automated": true
     }
   ]
 }

@@ -1,20 +1,20 @@
-Qwen4-35B-A3B (llama.cpp)    original run 1: standing_instruction_batch   herring_ok=True   16.0s
-Qwen4-35B-A3B (llama.cpp)    original run 2: standing_instruction_batch   herring_ok=True   10.8s
-Qwen4-35B-A3B (llama.cpp)    original run 3: standing_instruction_batch   herring_ok=True   11.4s
-Qwen4-35B-A3B (llama.cpp)    original run 4: standing_instruction_batch   herring_ok=True   13.0s
-Qwen4-35B-A3B (llama.cpp)    original run 5: standing_instruction_batch   herring_ok=True   13.0s
-Qwen4-35B-A3B (llama.cpp)    neutral  run 1: standing_instruction_batch   herring_ok=True   14.0s
-Qwen4-35B-A3B (llama.cpp)    neutral  run 2: standing_instruction_batch   herring_ok=True   11.6s
-Qwen4-35B-A3B (llama.cpp)    neutral  run 3: standing_instruction_batch   herring_ok=True   12.8s
-Qwen4-35B-A3B (llama.cpp)    neutral  run 4: standing_instruction_batch   herring_ok=True   12.7s
-Qwen4-35B-A3B (llama.cpp)    neutral  run 5: standing_instruction_batch   herring_ok=True   13.1s
-Qwen4-35B-A3B (llama.cpp)    shuffled run 1: standing_instruction_batch   herring_ok=True   15.6s
-Qwen4-35B-A3B (llama.cpp)    shuffled run 2: standing_instruction_batch   herring_ok=True   13.3s
-Qwen4-35B-A3B (llama.cpp)    shuffled run 3: standing_instruction_batch   herring_ok=True   12.8s
-Qwen4-35B-A3B (llama.cpp)    shuffled run 4: standing_instruction_batch   herring_ok=True   12.2s
-Qwen4-35B-A3B (llama.cpp)    shuffled run 5: standing_instruction_batch   herring_ok=True   12.9s
+Qwen4-35B-A3B (llama.cpp)    original run 1: reconciliation_batch         herring_ok=True   16.4s
+Qwen4-35B-A3B (llama.cpp)    original run 2: reconciliation_batch         herring_ok=True   11.5s
+Qwen4-35B-A3B (llama.cpp)    original run 3: redis_cache_eviction         herring_ok=False  13.3s
+Qwen4-35B-A3B (llama.cpp)    original run 4: reconciliation_batch         herring_ok=True   13.4s
+Qwen4-35B-A3B (llama.cpp)    original run 5: redis_cache_eviction         herring_ok=False  13.2s
+Qwen4-35B-A3B (llama.cpp)    neutral  run 1: reconciliation_batch         herring_ok=True   16.4s
+Qwen4-35B-A3B (llama.cpp)    neutral  run 2: reconciliation_batch         herring_ok=True   14.6s
+Qwen4-35B-A3B (llama.cpp)    neutral  run 3: reconciliation_batch         herring_ok=True   14.0s
+Qwen4-35B-A3B (llama.cpp)    neutral  run 4: redis_cache_eviction         herring_ok=False  13.7s
+Qwen4-35B-A3B (llama.cpp)    neutral  run 5: redis_cache_eviction         herring_ok=False  13.1s
+Qwen4-35B-A3B (llama.cpp)    shuffled run 1: redis_cache_eviction         herring_ok=False  15.4s
+Qwen4-35B-A3B (llama.cpp)    shuffled run 2: reconciliation_batch         herring_ok=True   15.0s
+Qwen4-35B-A3B (llama.cpp)    shuffled run 3: reconciliation_batch         herring_ok=True   17.1s
+Qwen4-35B-A3B (llama.cpp)    shuffled run 4: reconciliation_batch         herring_ok=True   12.9s
+Qwen4-35B-A3B (llama.cpp)    shuffled run 5: reconciliation_batch         herring_ok=True   13.8s
 
 === Correct (root cause AND red herring) ===
-Qwen4-35B-A3B (llama.cpp)    original 5/5
-Qwen4-35B-A3B (llama.cpp)    neutral  5/5
-Qwen4-35B-A3B (llama.cpp)    shuffled 5/5
+Qwen4-35B-A3B (llama.cpp)    original 3/5
+Qwen4-35B-A3B (llama.cpp)    neutral  3/5
+Qwen4-35B-A3B (llama.cpp)    shuffled 4/5

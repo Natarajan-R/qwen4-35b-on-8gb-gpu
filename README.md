@@ -198,9 +198,10 @@ asks for a triage report that must match a Pydantic schema. `llama-server` turns
 grammar, so the output always parses.
 
 **What the schema does not check.** In the recorded run the report validated, but
-`probable_root_cause` stopped at exactly 200 characters, the schema's `max_length`, and its last two
-characters were Chinese: `锁争`, the start of "lock contention". The grammar enforces the shape and the
-length; it does not check the language or whether the content is right. Validate content separately,
+`probable_root_cause` stopped at exactly 200 characters, the schema's `max_length`, in the middle of a
+number: `(98/1`. In an earlier run the same field ended in two Chinese characters, `锁争`, the start of
+"lock contention". The grammar enforces the shape and the length; it does not check that a sentence is
+complete, what language it is in, or whether it is right. Validate content separately,
 or allow room in length limits. See [console_outputs.txt](console_outputs.txt).
 
 ---
@@ -220,28 +221,35 @@ A run is correct when it names the batch job as the cause **and** the cache dip 
 Each model had the GPU to itself (`llm-stop` before the 7B runs; the 7B unloaded from Ollama before
 `llm-qwen4`), temperature 0.2.
 
+The incident is an online shop: a scheduled order-reconciliation batch job runs bulk updates on the
+`order_items` table, the PostgreSQL pool fills, and the checkout API starts returning 504s.
+
 | Version | Qwen2.5-7B (Ollama, Q4_K_M, fully in VRAM) | Qwen4-35B-A3B (llama.cpp) |
 |---|---|---|
-| original | 0 / 5 | 5 / 5 |
-| neutral | 0 / 5 | 5 / 5 |
-| shuffled | 4 / 5 | 5 / 5 |
-| Time per answer | about 3.7 s | about 13 s |
+| original | 0 / 5 | 3 / 5 |
+| neutral | 0 / 5 | 3 / 5 |
+| shuffled | 0 / 5 | 4 / 5 |
+| **Total** | **0 / 15** | **10 / 15** |
+| Time per answer | about 3.8 s | about 14 s |
 
 What the runs show:
 
-- **The 7B followed the order the signals were listed in.** With the cache signal first, it blamed
-  the cache every time, and explained that the batch job "was evicting cache entries", although the
-  cache dip happened 20 minutes before the job started. With the cache signal last, it was right 4 times out of 5.
-- **Qwen4 followed the timestamps.** It was right in all 15 runs, whatever the order, and its
-  reasoning walked the chain: batch job at 14:00, lock waits at 14:02, pool exhausted, 504s at 14:03,
-  with the cache dip ruled out as a 5% latency change against baseline.
-- **The 7B is about 3.5 times faster.** For a quick summary that matters; for a decision that has to
+- **The 7B blamed the cache in 14 of 15 runs, in every order**, and in the 15th named the API gateway,
+  a symptom. Its explanation was that the cache dip pushed load onto the database, although the dip
+  came 20 minutes before the batch job and the latency barely moved.
+- **Qwen4 named the batch job in 10 of 15 runs** and walked the timeline: job at 14:00, lock waits at
+  14:02, pool exhausted, 504s at 14:03. In the other 5 it blamed the cache, but with an argument an SRE
+  might make: the batch job is scheduled and routine, so the TTL cleanup is the unusual change. The
+  incident is less clear-cut than it looks.
+- **The 7B is about 3.7 times faster.** For a quick summary that matters; for a decision that has to
   be right, it doesn't.
-- **Qwen4's first fix is a command that kills the batch process and terminates database sessions.**
-  It is the right target, and still something a person should approve before it runs.
+- **Wording moves the score.** The first version of this test (13 Dec 2026), the same four signals with
+  different system and table names, gave Qwen4 15 of 15 and the 7B 4 of 15. The gap held when the
+  incident was rewritten; the exact numbers did not. Fifteen runs on one incident are not a stable
+  score, so quote the gap, not the percentages.
 
-Limits: one synthetic incident, one 7B model, 15 runs each. This shows a difference on this kind of task;
-it is not a general benchmark. Raw answers: `compare_repeat_results_7b.jsonl`,
+Limits: one synthetic incident, one 7B model, 15 runs each, temperature 0.2. This shows a difference on
+this kind of task; it is not a general benchmark. Raw answers: `compare_repeat_results_7b.jsonl`,
 `compare_repeat_results_qwen4.jsonl`; console output: `compare_repeat_output_7b.txt`,
 `compare_repeat_output_qwen4.txt`.
 
